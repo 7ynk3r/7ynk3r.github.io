@@ -25,7 +25,7 @@ This may mean fewer pull requests in a given week, but the ones you do open stil
 How you talk decides what you learn, so treat it as a skill. Whatever you understand ends up in the instructions you give the models writing the code, and bad context gets built very efficiently. Be curt, treat support as an interruption, or make a customer feel foolish, and people stop telling you the detail that matters. Bias costs you too. Ask what people actually do, let them finish, and write down what they said rather than what you expected.
 
 <figure>
-  <img src="{{ '/assets/diagrams/outcomes-variant-c/context-map.svg' | relative_url }}" alt="The engineer sits in the middle. Product manager, designer, users, support, and marketing each feed context in. Being curt or biased leaks context out, and the code the machine writes is only as good as the context the engineer gathered.">
+  <img src="{{ '/assets/diagrams/outcomes-variant-c/context-map.svg' | relative_url }}" alt="Three columns read left to right: context, decisions, output. Product manager, designer, users, support, and marketing join into one arrow that flows into the engineer, who turns context into decisions. From the engineer, one arrow leads to the output, the code it writes, which is only as good as the context. A dashed arrow drops from the engineer to a warning: if the engineer is curt or biased, people stop telling them things.">
   <figcaption>Five sources of context, one person turning it into decisions. The machine only builds what that person understood.</figcaption>
 </figure>
 
