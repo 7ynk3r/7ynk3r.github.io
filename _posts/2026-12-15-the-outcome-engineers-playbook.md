@@ -47,7 +47,7 @@ On a feature team the engineer works with product, design, support, and marketin
 
 Before the last two moves, here's the quick diagnostic I run on a team. Each row is a symptom I've learned to look for and the smallest step that starts fixing it.
 
-| Symptom on your team | Missing move | First step this week |
+| Symptom on your team | Move | First step this week |
 | --- | --- | --- |
 | Engineers hear about customer pain only through tickets | 1. Context firsthand | Each engineer joins one customer or support call |
 | "That's a frontend thing" stalls a feature | 2. DRI | Give one engineer a feature across both layers |
