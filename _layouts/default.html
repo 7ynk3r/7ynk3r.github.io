@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% if page.title %}{{ page.title }} - {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
     <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
     {% if site.google_analytics %}
     <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
@@ -17,14 +20,15 @@
     {% endif %}
 </head>
 <body>
-    <header>
+    <header class="site-header">
         <nav>
             <div class="container">
                 <a href="{{ '/' | relative_url }}" class="logo">{{ site.title }}</a>
                 <ul class="nav-links">
-                    <li><a href="{{ '/' | relative_url }}">Home</a></li>
-                    <li><a href="{{ '/reading' | relative_url }}">Bookshelf</a></li>
-                    <li><a href="{{ '/about' | relative_url }}">About</a></li>
+                    <li><a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a></li>
+                    <li><a href="{{ '/reading' | relative_url }}"{% if page.url contains '/reading' %} aria-current="page"{% endif %}>Bookshelf</a></li>
+                    <li><a href="{{ '/about' | relative_url }}"{% if page.url contains '/about' %} aria-current="page"{% endif %}>About</a></li>
+                    <li><a href="{{ '/archive' | relative_url }}"{% if page.url contains '/archive' %} aria-current="page"{% endif %}>Archive</a></li>
                 </ul>
             </div>
         </nav>
@@ -36,7 +40,7 @@
         </div>
     </main>
 
-    <footer>
+    <footer class="site-footer">
         <div class="container">
             <p>&copy; {{ site.time | date: '%Y' }} {{ site.title }}. All rights reserved.</p>
         </div>
@@ -48,4 +52,4 @@
       });
     </script>
 </body>
-</html> 
+</html>

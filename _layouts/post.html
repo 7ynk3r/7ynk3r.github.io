@@ -4,26 +4,31 @@ layout: default
 
 <article class="post">
     <header class="post-header">
+        {% assign words = content | strip_html | number_of_words %}
+        {% assign mins = words | plus: 199 | divided_by: 200 %}
+        {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
+        <p class="post-meta">
+            <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time><span class="sep" aria-hidden="true">/</span><span class="reading-time">{{ mins }} min read</span>
+        </p>
         <h1 class="post-title">{{ page.title }}</h1>
-        <div class="post-meta">
-            <time datetime="{{ page.date | date_to_xmlschema }}">
-                {{ page.date | date: "%B %d, %Y" }}
-            </time>
-        </div>
     </header>
 
     <div class="post-content">
         {{ content }}
     </div>
 
+    {% if page.previous.url or page.next.url %}
     <footer class="post-footer">
-        <div class="post-navigation">
+        <nav class="post-navigation" aria-label="Post navigation">
             {% if page.previous.url %}
-            <a class="prev" href="{{ page.previous.url }}">&larr; {{ page.previous.title }}</a>
+            <a class="prev" href="{{ page.previous.url | relative_url }}"><span class="nav-label">&larr; Previous</span><span class="nav-title">{{ page.previous.title }}</span></a>
+            {% else %}
+            <span class="prev empty" aria-hidden="true"></span>
             {% endif %}
             {% if page.next.url %}
-            <a class="next" href="{{ page.next.url }}">{{ page.next.title }} &rarr;</a>
+            <a class="next" href="{{ page.next.url | relative_url }}"><span class="nav-label">Next &rarr;</span><span class="nav-title">{{ page.next.title }}</span></a>
             {% endif %}
-        </div>
+        </nav>
     </footer>
-</article> 
+    {% endif %}
+</article>
